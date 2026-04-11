@@ -1,0 +1,329 @@
+2026-04-11T10:59:44.1074078Z Current runner version: '2.333.1'
+2026-04-11T10:59:44.1099663Z ##[group]Runner Image Provisioner
+2026-04-11T10:59:44.1100602Z Hosted Compute Agent
+2026-04-11T10:59:44.1101158Z Version: 20260213.493
+2026-04-11T10:59:44.1101725Z Commit: 5c115507f6dd24b8de37d8bbe0bb4509d0cc0fa3
+2026-04-11T10:59:44.1102516Z Build Date: 2026-02-13T00:28:41Z
+2026-04-11T10:59:44.1103192Z Worker ID: {c7fcecc5-6e51-49a0-832c-5cc8ea07d656}
+2026-04-11T10:59:44.1103851Z Azure Region: northcentralus
+2026-04-11T10:59:44.1104486Z ##[endgroup]
+2026-04-11T10:59:44.1106462Z ##[group]Operating System
+2026-04-11T10:59:44.1107131Z Ubuntu
+2026-04-11T10:59:44.1107625Z 24.04.4
+2026-04-11T10:59:44.1108096Z LTS
+2026-04-11T10:59:44.1108512Z ##[endgroup]
+2026-04-11T10:59:44.1109041Z ##[group]Runner Image
+2026-04-11T10:59:44.1109603Z Image: ubuntu-24.04
+2026-04-11T10:59:44.1110073Z Version: 20260406.80.1
+2026-04-11T10:59:44.1111348Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20260406.80/images/ubuntu/Ubuntu2404-Readme.md
+2026-04-11T10:59:44.1112746Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20260406.80
+2026-04-11T10:59:44.1113679Z ##[endgroup]
+2026-04-11T10:59:44.1114745Z ##[group]GITHUB_TOKEN Permissions
+2026-04-11T10:59:44.1117008Z Contents: read
+2026-04-11T10:59:44.1117654Z Metadata: read
+2026-04-11T10:59:44.1118123Z Packages: read
+2026-04-11T10:59:44.1118605Z ##[endgroup]
+2026-04-11T10:59:44.1120608Z Secret source: Actions
+2026-04-11T10:59:44.1121660Z Prepare workflow directory
+2026-04-11T10:59:44.1551163Z Prepare all required actions
+2026-04-11T10:59:44.1589008Z Getting action download info
+2026-04-11T10:59:44.4754583Z Download action repository 'actions/checkout@v3' (SHA:f43a0e5ff2bd294095638e18286ca9a3d1956744)
+2026-04-11T10:59:44.6915749Z Complete job name: build
+2026-04-11T10:59:44.7474171Z ##[group]Checking docker version
+2026-04-11T10:59:44.7487266Z ##[command]/usr/bin/docker version --format '{{.Server.APIVersion}}'
+2026-04-11T10:59:44.7860754Z '1.48'
+2026-04-11T10:59:44.7869913Z Docker daemon API version: '1.48'
+2026-04-11T10:59:44.7870677Z ##[command]/usr/bin/docker version --format '{{.Client.APIVersion}}'
+2026-04-11T10:59:44.8023024Z '1.48'
+2026-04-11T10:59:44.8034119Z Docker client API version: '1.48'
+2026-04-11T10:59:44.8039446Z ##[endgroup]
+2026-04-11T10:59:44.8042199Z ##[group]Clean up resources from previous jobs
+2026-04-11T10:59:44.8047877Z ##[command]/usr/bin/docker ps --all --quiet --no-trunc --filter "label=353b2b"
+2026-04-11T10:59:44.8179083Z ##[command]/usr/bin/docker network prune --force --filter "label=353b2b"
+2026-04-11T10:59:44.8302641Z ##[endgroup]
+2026-04-11T10:59:44.8303121Z ##[group]Create local container network
+2026-04-11T10:59:44.8313040Z ##[command]/usr/bin/docker network create --label 353b2b github_network_e318c861ff2d4b1ca610e87dba80172c
+2026-04-11T10:59:44.8810102Z 335fa20a17f61dae9c6f5fc4649b72614e7cba9bc094a7f0d1f427a7e4302830
+2026-04-11T10:59:44.8828367Z ##[endgroup]
+2026-04-11T10:59:44.8851765Z ##[group]Starting job container
+2026-04-11T10:59:44.8873440Z ##[command]/usr/bin/docker pull python:3.9-slim
+2026-04-11T10:59:45.2958982Z 3.9-slim: Pulling from library/python
+2026-04-11T10:59:45.4104294Z 38513bd72563: Pulling fs layer
+2026-04-11T10:59:45.4105039Z b3ec39b36ae8: Pulling fs layer
+2026-04-11T10:59:45.4105571Z fc7443084902: Pulling fs layer
+2026-04-11T10:59:45.4106639Z ea56f685404a: Pulling fs layer
+2026-04-11T10:59:45.4107319Z ea56f685404a: Waiting
+2026-04-11T10:59:45.5300392Z b3ec39b36ae8: Verifying Checksum
+2026-04-11T10:59:45.5302021Z b3ec39b36ae8: Download complete
+2026-04-11T10:59:45.5686012Z fc7443084902: Verifying Checksum
+2026-04-11T10:59:45.5687419Z fc7443084902: Download complete
+2026-04-11T10:59:45.6314361Z 38513bd72563: Verifying Checksum
+2026-04-11T10:59:45.6315923Z 38513bd72563: Download complete
+2026-04-11T10:59:45.6405708Z ea56f685404a: Verifying Checksum
+2026-04-11T10:59:45.6407219Z ea56f685404a: Download complete
+2026-04-11T10:59:46.6409986Z 38513bd72563: Pull complete
+2026-04-11T10:59:46.8282345Z b3ec39b36ae8: Pull complete
+2026-04-11T10:59:47.5540205Z fc7443084902: Pull complete
+2026-04-11T10:59:47.5656652Z ea56f685404a: Pull complete
+2026-04-11T10:59:47.5698240Z Digest: sha256:2d97f6910b16bd338d3060f261f53f144965f755599aab1acda1e13cf1731b1b
+2026-04-11T10:59:47.5716793Z Status: Downloaded newer image for python:3.9-slim
+2026-04-11T10:59:47.5722041Z docker.io/library/python:3.9-slim
+2026-04-11T10:59:47.5804259Z ##[command]/usr/bin/docker create --name 437d350bd8114d2f9c6ecca00b31b34b_python39slim_2c353d --label 353b2b --workdir /__w/ci-cd-final-project/ci-cd-final-project --network github_network_e318c861ff2d4b1ca610e87dba80172c  -e "HOME=/github/home" -e GITHUB_ACTIONS=true -e CI=true -v "/var/run/docker.sock":"/var/run/docker.sock" -v "/home/runner/work":"/__w" -v "/home/runner/actions-runner/cached/externals":"/__e":ro -v "/home/runner/work/_temp":"/__w/_temp" -v "/home/runner/work/_actions":"/__w/_actions" -v "/opt/hostedtoolcache":"/__t" -v "/home/runner/work/_temp/_github_home":"/github/home" -v "/home/runner/work/_temp/_github_workflow":"/github/workflow" --entrypoint "tail" python:3.9-slim "-f" "/dev/null"
+2026-04-11T10:59:47.6038148Z e15039fa44a31f8d71546bda55d1420b61a47e41871d56128982731747fe1b6e
+2026-04-11T10:59:47.6058878Z ##[command]/usr/bin/docker start e15039fa44a31f8d71546bda55d1420b61a47e41871d56128982731747fe1b6e
+2026-04-11T10:59:47.7511980Z e15039fa44a31f8d71546bda55d1420b61a47e41871d56128982731747fe1b6e
+2026-04-11T10:59:47.7529152Z ##[command]/usr/bin/docker ps --all --filter id=e15039fa44a31f8d71546bda55d1420b61a47e41871d56128982731747fe1b6e --filter status=running --no-trunc --format "{{.ID}} {{.Status}}"
+2026-04-11T10:59:47.7641645Z e15039fa44a31f8d71546bda55d1420b61a47e41871d56128982731747fe1b6e Up Less than a second
+2026-04-11T10:59:47.7659747Z ##[command]/usr/bin/docker inspect --format "{{range .Config.Env}}{{println .}}{{end}}" e15039fa44a31f8d71546bda55d1420b61a47e41871d56128982731747fe1b6e
+2026-04-11T10:59:47.7772542Z HOME=/github/home
+2026-04-11T10:59:47.7773052Z GITHUB_ACTIONS=true
+2026-04-11T10:59:47.7773420Z CI=true
+2026-04-11T10:59:47.7773891Z PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+2026-04-11T10:59:47.7774440Z LANG=C.UTF-8
+2026-04-11T10:59:47.7774778Z GPG_KEY=E3FF2839C048B25C084DEBE9B26995E310250568
+2026-04-11T10:59:47.7775554Z PYTHON_VERSION=3.9.25
+2026-04-11T10:59:47.7776625Z PYTHON_SHA256=00e07d7c0f2f0cc002432d1ee84d2a40dae404a99303e3f97701c10966c91834
+2026-04-11T10:59:47.7794593Z ##[endgroup]
+2026-04-11T10:59:47.7804069Z ##[group]Waiting for all services to be ready
+2026-04-11T10:59:47.7805785Z ##[endgroup]
+2026-04-11T10:59:47.8080090Z ##[group]Run actions/checkout@v3
+2026-04-11T10:59:47.8080687Z with:
+2026-04-11T10:59:47.8080974Z   repository: Matchacookie22/ci-cd-final-project
+2026-04-11T10:59:47.8081466Z   token: ***
+2026-04-11T10:59:47.8081686Z   ssh-strict: true
+2026-04-11T10:59:47.8081943Z   persist-credentials: true
+2026-04-11T10:59:47.8082190Z   clean: true
+2026-04-11T10:59:47.8082421Z   sparse-checkout-cone-mode: true
+2026-04-11T10:59:47.8082682Z   fetch-depth: 1
+2026-04-11T10:59:47.8082923Z   fetch-tags: false
+2026-04-11T10:59:47.8083135Z   lfs: false
+2026-04-11T10:59:47.8083344Z   submodules: false
+2026-04-11T10:59:47.8083566Z   set-safe-directory: true
+2026-04-11T10:59:47.8084198Z ##[endgroup]
+2026-04-11T10:59:47.8143928Z ##[command]/usr/bin/docker exec  e15039fa44a31f8d71546bda55d1420b61a47e41871d56128982731747fe1b6e sh -c "cat /etc/*release | grep ^ID"
+2026-04-11T10:59:48.0047329Z Syncing repository: Matchacookie22/ci-cd-final-project
+2026-04-11T10:59:48.0049506Z ##[group]Getting Git version info
+2026-04-11T10:59:48.0050396Z Working directory is '/__w/ci-cd-final-project/ci-cd-final-project'
+2026-04-11T10:59:48.0051597Z ##[endgroup]
+2026-04-11T10:59:48.0052274Z Deleting the contents of '/__w/ci-cd-final-project/ci-cd-final-project'
+2026-04-11T10:59:48.0053204Z The repository will be downloaded using the GitHub REST API
+2026-04-11T10:59:48.0054124Z To create a local Git repository instead, add Git 2.18 or higher to the PATH
+2026-04-11T10:59:48.0055382Z Downloading the archive
+2026-04-11T10:59:48.3248443Z Writing archive to disk
+2026-04-11T10:59:48.3256040Z Extracting the archive
+2026-04-11T10:59:48.3278405Z [command]/usr/bin/tar xz -C /__w/ci-cd-final-project/ci-cd-final-project/3bf29fb2-6cd1-461f-bf0c-395915a36726 -f /__w/ci-cd-final-project/ci-cd-final-project/3bf29fb2-6cd1-461f-bf0c-395915a36726.tar.gz
+2026-04-11T10:59:48.3351113Z Resolved version Matchacookie22-ci-cd-final-project-fcfe7c3
+2026-04-11T10:59:48.3558118Z ##[group]Run python -m pip install --upgrade pip
+2026-04-11T10:59:48.3558790Z [36;1mpython -m pip install --upgrade pip[0m
+2026-04-11T10:59:48.3559139Z [36;1mpip install -r requirements.txt[0m
+2026-04-11T10:59:48.3562191Z shell: sh -e {0}
+2026-04-11T10:59:48.3562409Z ##[endgroup]
+2026-04-11T10:59:49.8836263Z WARNING: The directory '/github/home/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+2026-04-11T10:59:49.9751860Z Requirement already satisfied: pip in /usr/local/lib/python3.9/site-packages (23.0.1)
+2026-04-11T10:59:50.0807300Z Collecting pip
+2026-04-11T10:59:50.1030164Z   Downloading pip-26.0.1-py3-none-any.whl (1.8 MB)
+2026-04-11T10:59:50.1294352Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.8/1.8 MB 76.6 MB/s eta 0:00:00
+2026-04-11T10:59:50.1939588Z Installing collected packages: pip
+2026-04-11T10:59:50.1941481Z   Attempting uninstall: pip
+2026-04-11T10:59:50.1948837Z     Found existing installation: pip 23.0.1
+2026-04-11T10:59:50.3981498Z     Uninstalling pip-23.0.1:
+2026-04-11T10:59:50.4099165Z       Successfully uninstalled pip-23.0.1
+2026-04-11T10:59:51.2981992Z Successfully installed pip-26.0.1
+2026-04-11T10:59:51.2984648Z WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+2026-04-11T10:59:51.6984116Z WARNING: The directory '/github/home/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+2026-04-11T10:59:51.7790997Z Collecting Werkzeug==2.1.2 (from -r requirements.txt (line 2))
+2026-04-11T10:59:51.7985389Z   Downloading Werkzeug-2.1.2-py3-none-any.whl.metadata (4.4 kB)
+2026-04-11T10:59:51.8143342Z Collecting Flask==2.1.2 (from -r requirements.txt (line 5))
+2026-04-11T10:59:51.8192709Z   Downloading Flask-2.1.2-py3-none-any.whl.metadata (3.9 kB)
+2026-04-11T10:59:51.8331755Z Collecting python-dotenv==0.20.0 (from -r requirements.txt (line 6))
+2026-04-11T10:59:51.8366762Z   Downloading python_dotenv-0.20.0-py3-none-any.whl.metadata (19 kB)
+2026-04-11T10:59:51.8523165Z Collecting gunicorn==20.1.0 (from -r requirements.txt (line 9))
+2026-04-11T10:59:51.8562893Z   Downloading gunicorn-20.1.0-py3-none-any.whl.metadata (3.8 kB)
+2026-04-11T10:59:51.8654932Z Collecting honcho==1.1.0 (from -r requirements.txt (line 10))
+2026-04-11T10:59:51.8790300Z   Downloading honcho-1.1.0-py2.py3-none-any.whl.metadata (3.4 kB)
+2026-04-11T10:59:51.9105017Z Collecting pylint==2.14.0 (from -r requirements.txt (line 13))
+2026-04-11T10:59:51.9155217Z   Downloading pylint-2.14.0-py3-none-any.whl.metadata (9.6 kB)
+2026-04-11T10:59:51.9328862Z Collecting flake8==4.0.1 (from -r requirements.txt (line 14))
+2026-04-11T10:59:51.9372401Z   Downloading flake8-4.0.1-py2.py3-none-any.whl.metadata (4.0 kB)
+2026-04-11T10:59:51.9953797Z Collecting black==22.3.0 (from -r requirements.txt (line 15))
+2026-04-11T10:59:51.9995908Z   Downloading black-22.3.0-cp39-cp39-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (45 kB)
+2026-04-11T10:59:52.0128702Z Collecting nose==1.3.7 (from -r requirements.txt (line 18))
+2026-04-11T10:59:52.0164569Z   Downloading nose-1.3.7-py3-none-any.whl.metadata (1.7 kB)
+2026-04-11T10:59:52.0434338Z Collecting pinocchio==0.4.3 (from -r requirements.txt (line 19))
+2026-04-11T10:59:52.0484454Z   Downloading pinocchio-0.4.3-py3-none-any.whl.metadata (975 bytes)
+2026-04-11T10:59:52.5297321Z Collecting coverage==6.3.2 (from -r requirements.txt (line 20))
+2026-04-11T10:59:52.5341667Z   Downloading coverage-6.3.2-cp39-cp39-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (7.7 kB)
+2026-04-11T10:59:52.5455750Z Collecting httpie==3.2.1 (from -r requirements.txt (line 23))
+2026-04-11T10:59:52.5500104Z   Downloading httpie-3.2.1-py3-none-any.whl.metadata (7.1 kB)
+2026-04-11T10:59:52.5687949Z Collecting Jinja2>=3.0 (from Flask==2.1.2->-r requirements.txt (line 5))
+2026-04-11T10:59:52.5726420Z   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+2026-04-11T10:59:52.5804834Z Collecting itsdangerous>=2.0 (from Flask==2.1.2->-r requirements.txt (line 5))
+2026-04-11T10:59:52.5843133Z   Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+2026-04-11T10:59:52.5982306Z Collecting click>=8.0 (from Flask==2.1.2->-r requirements.txt (line 5))
+2026-04-11T10:59:52.6017746Z   Downloading click-8.1.8-py3-none-any.whl.metadata (2.3 kB)
+2026-04-11T10:59:52.6311164Z Collecting importlib-metadata>=3.6.0 (from Flask==2.1.2->-r requirements.txt (line 5))
+2026-04-11T10:59:52.6351002Z   Downloading importlib_metadata-8.7.1-py3-none-any.whl.metadata (4.7 kB)
+2026-04-11T10:59:52.6404073Z Requirement already satisfied: setuptools>=3.0 in /usr/local/lib/python3.9/site-packages (from gunicorn==20.1.0->-r requirements.txt (line 9)) (79.0.1)
+2026-04-11T10:59:52.6500176Z Collecting dill>=0.2 (from pylint==2.14.0->-r requirements.txt (line 13))
+2026-04-11T10:59:52.6536339Z   Downloading dill-0.4.1-py3-none-any.whl.metadata (10 kB)
+2026-04-11T10:59:52.6715400Z Collecting platformdirs>=2.2.0 (from pylint==2.14.0->-r requirements.txt (line 13))
+2026-04-11T10:59:52.6762851Z   Downloading platformdirs-4.4.0-py3-none-any.whl.metadata (12 kB)
+2026-04-11T10:59:52.7088471Z Collecting astroid<=2.12.0-dev0,>=2.11.5 (from pylint==2.14.0->-r requirements.txt (line 13))
+2026-04-11T10:59:52.7138412Z   Downloading astroid-2.11.7-py3-none-any.whl.metadata (4.7 kB)
+2026-04-11T10:59:52.7474424Z Collecting isort<6,>=4.2.5 (from pylint==2.14.0->-r requirements.txt (line 13))
+2026-04-11T10:59:52.7512676Z   Downloading isort-5.13.2-py3-none-any.whl.metadata (12 kB)
+2026-04-11T10:59:52.7588204Z Collecting mccabe<0.8,>=0.6 (from pylint==2.14.0->-r requirements.txt (line 13))
+2026-04-11T10:59:52.7625735Z   Downloading mccabe-0.7.0-py2.py3-none-any.whl.metadata (5.0 kB)
+2026-04-11T10:59:52.7769909Z Collecting tomlkit>=0.10.1 (from pylint==2.14.0->-r requirements.txt (line 13))
+2026-04-11T10:59:52.7807525Z   Downloading tomlkit-0.14.0-py3-none-any.whl.metadata (2.8 kB)
+2026-04-11T10:59:52.7980454Z Collecting typing-extensions>=3.10.0 (from pylint==2.14.0->-r requirements.txt (line 13))
+2026-04-11T10:59:52.8019618Z   Downloading typing_extensions-4.15.0-py3-none-any.whl.metadata (3.3 kB)
+2026-04-11T10:59:52.8246017Z Collecting tomli>=1.1.0 (from pylint==2.14.0->-r requirements.txt (line 13))
+2026-04-11T10:59:52.8283458Z   Downloading tomli-2.4.1-py3-none-any.whl.metadata (10 kB)
+2026-04-11T10:59:52.8312811Z Collecting mccabe<0.8,>=0.6 (from pylint==2.14.0->-r requirements.txt (line 13))
+2026-04-11T10:59:52.8351138Z   Downloading mccabe-0.6.1-py2.py3-none-any.whl.metadata (4.3 kB)
+2026-04-11T10:59:52.8433231Z Collecting pycodestyle<2.9.0,>=2.8.0 (from flake8==4.0.1->-r requirements.txt (line 14))
+2026-04-11T10:59:52.8474742Z   Downloading pycodestyle-2.8.0-py2.py3-none-any.whl.metadata (31 kB)
+2026-04-11T10:59:52.8583423Z Collecting pyflakes<2.5.0,>=2.4.0 (from flake8==4.0.1->-r requirements.txt (line 14))
+2026-04-11T10:59:52.8624655Z   Downloading pyflakes-2.4.0-py2.py3-none-any.whl.metadata (3.9 kB)
+2026-04-11T10:59:52.8782769Z Collecting pathspec>=0.9.0 (from black==22.3.0->-r requirements.txt (line 15))
+2026-04-11T10:59:52.8818691Z   Downloading pathspec-1.0.4-py3-none-any.whl.metadata (13 kB)
+2026-04-11T10:59:52.8904623Z Collecting mypy-extensions>=0.4.3 (from black==22.3.0->-r requirements.txt (line 15))
+2026-04-11T10:59:52.8941557Z   Downloading mypy_extensions-1.1.0-py3-none-any.whl.metadata (1.1 kB)
+2026-04-11T10:59:52.9067560Z Collecting colorama (from pinocchio==0.4.3->-r requirements.txt (line 19))
+2026-04-11T10:59:52.9109425Z   Downloading colorama-0.4.6-py2.py3-none-any.whl.metadata (17 kB)
+2026-04-11T10:59:52.9136861Z Requirement already satisfied: pip in /usr/local/lib/python3.9/site-packages (from httpie==3.2.1->-r requirements.txt (line 23)) (26.0.1)
+2026-04-11T10:59:53.0302729Z Collecting charset-normalizer>=2.0.0 (from httpie==3.2.1->-r requirements.txt (line 23))
+2026-04-11T10:59:53.0344608Z   Downloading charset_normalizer-3.4.7-cp39-cp39-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (40 kB)
+2026-04-11T10:59:53.0430005Z Collecting defusedxml>=0.6.0 (from httpie==3.2.1->-r requirements.txt (line 23))
+2026-04-11T10:59:53.0464041Z   Downloading defusedxml-0.7.1-py2.py3-none-any.whl.metadata (32 kB)
+2026-04-11T10:59:53.0691549Z Collecting requests>=2.22.0 (from requests[socks]>=2.22.0->httpie==3.2.1->-r requirements.txt (line 23))
+2026-04-11T10:59:53.0728714Z   Downloading requests-2.32.5-py3-none-any.whl.metadata (4.9 kB)
+2026-04-11T10:59:53.0917049Z Collecting Pygments>=2.5.2 (from httpie==3.2.1->-r requirements.txt (line 23))
+2026-04-11T10:59:53.0955352Z   Downloading pygments-2.20.0-py3-none-any.whl.metadata (2.5 kB)
+2026-04-11T10:59:53.1039849Z Collecting requests-toolbelt>=0.9.1 (from httpie==3.2.1->-r requirements.txt (line 23))
+2026-04-11T10:59:53.1076639Z   Downloading requests_toolbelt-1.0.0-py2.py3-none-any.whl.metadata (14 kB)
+2026-04-11T10:59:53.4305698Z Collecting multidict>=4.7.0 (from httpie==3.2.1->-r requirements.txt (line 23))
+2026-04-11T10:59:53.4346531Z   Downloading multidict-6.7.1-cp39-cp39-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (5.3 kB)
+2026-04-11T10:59:53.4731363Z Collecting rich>=9.10.0 (from httpie==3.2.1->-r requirements.txt (line 23))
+2026-04-11T10:59:53.4768390Z   Downloading rich-14.3.4-py3-none-any.whl.metadata (18 kB)
+2026-04-11T10:59:53.5152447Z Collecting lazy-object-proxy>=1.4.0 (from astroid<=2.12.0-dev0,>=2.11.5->pylint==2.14.0->-r requirements.txt (line 13))
+2026-04-11T10:59:53.5195169Z   Downloading lazy_object_proxy-1.12.0-cp39-cp39-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (5.1 kB)
+2026-04-11T10:59:53.7917344Z Collecting wrapt<2,>=1.11 (from astroid<=2.12.0-dev0,>=2.11.5->pylint==2.14.0->-r requirements.txt (line 13))
+2026-04-11T10:59:53.7965834Z   Downloading wrapt-1.17.3-cp39-cp39-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (6.4 kB)
+2026-04-11T10:59:53.8173255Z Collecting zipp>=3.20 (from importlib-metadata>=3.6.0->Flask==2.1.2->-r requirements.txt (line 5))
+2026-04-11T10:59:53.8212749Z   Downloading zipp-3.23.0-py3-none-any.whl.metadata (3.6 kB)
+2026-04-11T10:59:53.8847258Z Collecting MarkupSafe>=2.0 (from Jinja2>=3.0->Flask==2.1.2->-r requirements.txt (line 5))
+2026-04-11T10:59:53.8888280Z   Downloading markupsafe-3.0.3-cp39-cp39-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+2026-04-11T10:59:53.9139374Z Collecting idna<4,>=2.5 (from requests>=2.22.0->requests[socks]>=2.22.0->httpie==3.2.1->-r requirements.txt (line 23))
+2026-04-11T10:59:53.9175011Z   Downloading idna-3.11-py3-none-any.whl.metadata (8.4 kB)
+2026-04-11T10:59:53.9418240Z Collecting urllib3<3,>=1.21.1 (from requests>=2.22.0->requests[socks]>=2.22.0->httpie==3.2.1->-r requirements.txt (line 23))
+2026-04-11T10:59:53.9454037Z   Downloading urllib3-2.6.3-py3-none-any.whl.metadata (6.9 kB)
+2026-04-11T10:59:53.9641971Z Collecting certifi>=2017.4.17 (from requests>=2.22.0->requests[socks]>=2.22.0->httpie==3.2.1->-r requirements.txt (line 23))
+2026-04-11T10:59:53.9678626Z   Downloading certifi-2026.2.25-py3-none-any.whl.metadata (2.5 kB)
+2026-04-11T10:59:53.9836157Z Collecting PySocks!=1.5.7,>=1.5.6 (from requests[socks]>=2.22.0->httpie==3.2.1->-r requirements.txt (line 23))
+2026-04-11T10:59:53.9871341Z   Downloading PySocks-1.7.1-py3-none-any.whl.metadata (13 kB)
+2026-04-11T10:59:53.9996966Z Collecting markdown-it-py>=2.2.0 (from rich>=9.10.0->httpie==3.2.1->-r requirements.txt (line 23))
+2026-04-11T10:59:54.0033292Z   Downloading markdown_it_py-3.0.0-py3-none-any.whl.metadata (6.9 kB)
+2026-04-11T10:59:54.0170558Z Collecting mdurl~=0.1 (from markdown-it-py>=2.2.0->rich>=9.10.0->httpie==3.2.1->-r requirements.txt (line 23))
+2026-04-11T10:59:54.0206882Z   Downloading mdurl-0.1.2-py3-none-any.whl.metadata (1.6 kB)
+2026-04-11T10:59:54.0406518Z Downloading Werkzeug-2.1.2-py3-none-any.whl (224 kB)
+2026-04-11T10:59:54.0491717Z Downloading Flask-2.1.2-py3-none-any.whl (95 kB)
+2026-04-11T10:59:54.0529594Z Downloading python_dotenv-0.20.0-py3-none-any.whl (17 kB)
+2026-04-11T10:59:54.0566229Z Downloading gunicorn-20.1.0-py3-none-any.whl (79 kB)
+2026-04-11T10:59:54.0617899Z Downloading honcho-1.1.0-py2.py3-none-any.whl (21 kB)
+2026-04-11T10:59:54.0669498Z Downloading pylint-2.14.0-py3-none-any.whl (485 kB)
+2026-04-11T10:59:54.0739236Z Downloading flake8-4.0.1-py2.py3-none-any.whl (64 kB)
+2026-04-11T10:59:54.0793065Z Downloading black-22.3.0-cp39-cp39-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (1.5 MB)
+2026-04-11T10:59:54.0912355Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.5/1.5 MB 143.5 MB/s  0:00:00
+2026-04-11T10:59:54.0950854Z Downloading nose-1.3.7-py3-none-any.whl (154 kB)
+2026-04-11T10:59:54.0996370Z Downloading pinocchio-0.4.3-py3-none-any.whl (12 kB)
+2026-04-11T10:59:54.1048894Z Downloading coverage-6.3.2-cp39-cp39-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl (210 kB)
+2026-04-11T10:59:54.1095772Z Downloading httpie-3.2.1-py3-none-any.whl (124 kB)
+2026-04-11T10:59:54.1141005Z Downloading astroid-2.11.7-py3-none-any.whl (251 kB)
+2026-04-11T10:59:54.1190587Z Downloading isort-5.13.2-py3-none-any.whl (92 kB)
+2026-04-11T10:59:54.1240265Z Downloading mccabe-0.6.1-py2.py3-none-any.whl (8.6 kB)
+2026-04-11T10:59:54.1285068Z Downloading pycodestyle-2.8.0-py2.py3-none-any.whl (42 kB)
+2026-04-11T10:59:54.1322548Z Downloading pyflakes-2.4.0-py2.py3-none-any.whl (69 kB)
+2026-04-11T10:59:54.1360393Z Downloading wrapt-1.17.3-cp39-cp39-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (81 kB)
+2026-04-11T10:59:54.1398498Z Downloading charset_normalizer-3.4.7-cp39-cp39-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (208 kB)
+2026-04-11T10:59:54.1435912Z Downloading click-8.1.8-py3-none-any.whl (98 kB)
+2026-04-11T10:59:54.1472248Z Downloading defusedxml-0.7.1-py2.py3-none-any.whl (25 kB)
+2026-04-11T10:59:54.1508501Z Downloading dill-0.4.1-py3-none-any.whl (120 kB)
+2026-04-11T10:59:54.1545093Z Downloading importlib_metadata-8.7.1-py3-none-any.whl (27 kB)
+2026-04-11T10:59:54.1582786Z Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+2026-04-11T10:59:54.1619525Z Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+2026-04-11T10:59:54.1665269Z Downloading lazy_object_proxy-1.12.0-cp39-cp39-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl (66 kB)
+2026-04-11T10:59:54.1703460Z Downloading markupsafe-3.0.3-cp39-cp39-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (20 kB)
+2026-04-11T10:59:54.1741139Z Downloading multidict-6.7.1-cp39-cp39-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (240 kB)
+2026-04-11T10:59:54.1778381Z Downloading mypy_extensions-1.1.0-py3-none-any.whl (5.0 kB)
+2026-04-11T10:59:54.1815655Z Downloading pathspec-1.0.4-py3-none-any.whl (55 kB)
+2026-04-11T10:59:54.1851082Z Downloading platformdirs-4.4.0-py3-none-any.whl (18 kB)
+2026-04-11T10:59:54.1888381Z Downloading pygments-2.20.0-py3-none-any.whl (1.2 MB)
+2026-04-11T10:59:54.1942093Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 352.2 MB/s  0:00:00
+2026-04-11T10:59:54.1978098Z Downloading requests-2.32.5-py3-none-any.whl (64 kB)
+2026-04-11T10:59:54.2012858Z Downloading idna-3.11-py3-none-any.whl (71 kB)
+2026-04-11T10:59:54.2049877Z Downloading urllib3-2.6.3-py3-none-any.whl (131 kB)
+2026-04-11T10:59:54.2087280Z Downloading certifi-2026.2.25-py3-none-any.whl (153 kB)
+2026-04-11T10:59:54.2124568Z Downloading requests_toolbelt-1.0.0-py2.py3-none-any.whl (54 kB)
+2026-04-11T10:59:54.2159289Z Downloading PySocks-1.7.1-py3-none-any.whl (16 kB)
+2026-04-11T10:59:54.2196422Z Downloading rich-14.3.4-py3-none-any.whl (310 kB)
+2026-04-11T10:59:54.2237430Z Downloading markdown_it_py-3.0.0-py3-none-any.whl (87 kB)
+2026-04-11T10:59:54.2277714Z Downloading mdurl-0.1.2-py3-none-any.whl (10.0 kB)
+2026-04-11T10:59:54.2312033Z Downloading tomli-2.4.1-py3-none-any.whl (14 kB)
+2026-04-11T10:59:54.2346632Z Downloading tomlkit-0.14.0-py3-none-any.whl (39 kB)
+2026-04-11T10:59:54.2382080Z Downloading typing_extensions-4.15.0-py3-none-any.whl (44 kB)
+2026-04-11T10:59:54.2418637Z Downloading zipp-3.23.0-py3-none-any.whl (10 kB)
+2026-04-11T10:59:54.2456149Z Downloading colorama-0.4.6-py2.py3-none-any.whl (25 kB)
+2026-04-11T10:59:54.3685166Z Installing collected packages: nose, mccabe, honcho, zipp, wrapt, Werkzeug, urllib3, typing-extensions, tomlkit, tomli, python-dotenv, PySocks, Pygments, pyflakes, pycodestyle, platformdirs, pathspec, mypy-extensions, mdurl, MarkupSafe, lazy-object-proxy, itsdangerous, isort, idna, gunicorn, dill, defusedxml, coverage, colorama, click, charset-normalizer, certifi, requests, pinocchio, multidict, markdown-it-py, Jinja2, importlib-metadata, flake8, black, astroid, rich, requests-toolbelt, pylint, Flask, httpie
+2026-04-11T10:59:57.3291611Z 
+2026-04-11T10:59:57.3389893Z Successfully installed Flask-2.1.2 Jinja2-3.1.6 MarkupSafe-3.0.3 PySocks-1.7.1 Pygments-2.20.0 Werkzeug-2.1.2 astroid-2.11.7 black-22.3.0 certifi-2026.2.25 charset-normalizer-3.4.7 click-8.1.8 colorama-0.4.6 coverage-6.3.2 defusedxml-0.7.1 dill-0.4.1 flake8-4.0.1 gunicorn-20.1.0 honcho-1.1.0 httpie-3.2.1 idna-3.11 importlib-metadata-8.7.1 isort-5.13.2 itsdangerous-2.2.0 lazy-object-proxy-1.12.0 markdown-it-py-3.0.0 mccabe-0.6.1 mdurl-0.1.2 multidict-6.7.1 mypy-extensions-1.1.0 nose-1.3.7 pathspec-1.0.4 pinocchio-0.4.3 platformdirs-4.4.0 pycodestyle-2.8.0 pyflakes-2.4.0 pylint-2.14.0 python-dotenv-0.20.0 requests-2.32.5 requests-toolbelt-1.0.0 rich-14.3.4 tomli-2.4.1 tomlkit-0.14.0 typing-extensions-4.15.0 urllib3-2.6.3 wrapt-1.17.3 zipp-3.23.0
+2026-04-11T10:59:57.3396696Z WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+2026-04-11T10:59:57.6095405Z ##[group]Run flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics
+2026-04-11T10:59:57.6096238Z [36;1mflake8 . --count --select=E9,F63,F7,F82 --show-source --statistics[0m
+2026-04-11T10:59:57.6096873Z [36;1mflake8 . --count --max-complexity=10 --max-line-length=127 --statistics[0m
+2026-04-11T10:59:57.6097350Z shell: sh -e {0}
+2026-04-11T10:59:57.6097579Z ##[endgroup]
+2026-04-11T10:59:57.9170823Z 0
+2026-04-11T10:59:58.1326377Z 0
+2026-04-11T10:59:58.1551772Z ##[group]Run nosetests -v
+2026-04-11T10:59:58.1552050Z [36;1mnosetests -v[0m
+2026-04-11T10:59:58.1552348Z shell: sh -e {0}
+2026-04-11T10:59:58.1552522Z ##[endgroup]
+2026-04-11T10:59:58.4593760Z nose.config: INFO: Ignoring files matching ['^\\.', '^_', '^setup\\.py$']
+2026-04-11T10:59:58.4948066Z nose.plugins.cover: INFO: Coverage report will include only packages: ['service']
+2026-04-11T10:59:58.6674419Z 
+2026-04-11T10:59:58.6674979Z  REST API Server Tests 
+2026-04-11T10:59:58.6736337Z [1;32m- It should Create a counter[1;0m
+2026-04-11T10:59:58.6760102Z [1;32m- It should not Create a duplicate counter[1;0m
+2026-04-11T10:59:58.6794055Z [1;32m- It should Delete a counter[1;0m
+2026-04-11T10:59:58.6804598Z [1;32m- It should be healthy[1;0m
+2026-04-11T10:59:58.6815857Z [1;32m- It should call the index call[1;0m
+2026-04-11T10:59:58.6843427Z [1;32m- It should List counters[1;0m
+2026-04-11T10:59:58.6862849Z [1;32m- It should Read a counter[1;0m
+2026-04-11T10:59:58.6890307Z [1;32m- It should Update a counter[1;0m
+2026-04-11T10:59:58.6902016Z [1;32m- It should not Update a missing counter[1;0m
+2026-04-11T10:59:58.7161604Z 
+2026-04-11T10:59:58.7161934Z Name                             Stmts   Miss  Cover   Missing
+2026-04-11T10:59:58.7162507Z --------------------------------------------------------------
+2026-04-11T10:59:58.7163086Z service/__init__.py                  8      0   100%
+2026-04-11T10:59:58.7163639Z service/common/log_handlers.py      11      1    91%   37
+2026-04-11T10:59:58.7164160Z service/common/status.py            45      0   100%
+2026-04-11T10:59:58.7164658Z service/routes.py                   48      0   100%
+2026-04-11T10:59:58.7165149Z --------------------------------------------------------------
+2026-04-11T10:59:58.7165657Z TOTAL                              112      1    99%
+2026-04-11T10:59:58.7166407Z ----------------------------------------------------------------------
+2026-04-11T10:59:58.7166897Z Ran 9 tests in 0.169s
+2026-04-11T10:59:58.7167117Z 
+2026-04-11T10:59:58.7167217Z OK
+2026-04-11T10:59:58.7167344Z 
+2026-04-11T10:59:58.7524456Z Post job cleanup.
+2026-04-11T10:59:58.7528968Z ##[command]/usr/bin/docker exec  e15039fa44a31f8d71546bda55d1420b61a47e41871d56128982731747fe1b6e sh -c "cat /etc/*release | grep ^ID"
+2026-04-11T10:59:58.9216848Z Stop and remove container: 437d350bd8114d2f9c6ecca00b31b34b_python39slim_2c353d
+2026-04-11T10:59:58.9221350Z ##[command]/usr/bin/docker rm --force e15039fa44a31f8d71546bda55d1420b61a47e41871d56128982731747fe1b6e
+2026-04-11T10:59:59.2114602Z e15039fa44a31f8d71546bda55d1420b61a47e41871d56128982731747fe1b6e
+2026-04-11T10:59:59.2143134Z Remove container network: github_network_e318c861ff2d4b1ca610e87dba80172c
+2026-04-11T10:59:59.2147768Z ##[command]/usr/bin/docker network rm github_network_e318c861ff2d4b1ca610e87dba80172c
+2026-04-11T10:59:59.3192082Z github_network_e318c861ff2d4b1ca610e87dba80172c
+2026-04-11T10:59:59.3255678Z Cleaning up orphan processes
+2026-04-11T10:59:59.3567944Z ##[warning]Node.js 20 actions are deprecated. The following actions are running on Node.js 20 and may not work as expected: actions/checkout@v3. Actions will be forced to run with Node.js 24 by default starting June 2nd, 2026. Node.js 20 will be removed from the runner on September 16th, 2026. Please check if updated versions of these actions are available that support Node.js 24. To opt into Node.js 24 now, set the FORCE_JAVASCRIPT_ACTIONS_TO_NODE24=true environment variable on the runner or in your workflow file. Once Node.js 24 becomes the default, you can temporarily opt out by setting ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION=true. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
